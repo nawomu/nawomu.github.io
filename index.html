@@ -22,6 +22,11 @@ h2{font-size:13px;letter-spacing:.12em;color:var(--sub);margin:0 0 10px;font-wei
 .app span{font-size:14px;color:var(--sub);display:block}
 .app i{font-style:normal;color:var(--accent);font-size:14px;font-weight:600}
 ul{margin:10px 0 0;padding-left:1.2em;font-size:14px;color:var(--sub)}
+.sup{margin-top:36px}
+.sup p{font-size:14px;color:var(--sub);margin:0 0 10px}
+.sup .btns{display:flex;flex-wrap:wrap;gap:8px}
+.sup a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.sup a:hover{border-color:var(--accent)}
 footer{margin-top:48px;font-size:12px;color:var(--sub)}
 </style></head><body>
 <main>
@@ -40,6 +45,29 @@ footer{margin-top:48px;font-size:12px;color:var(--sub)}
     <li>スマホでもパソコンでも使えます</li>
   </ul>
 
+  <section class="sup" id="sup" hidden>
+    <h2>応援 / SUPPORT</h2>
+    <p>アプリを気に入ってもらえたら、どれからでも1回だけの応援ができます。<br><span style="font-size:13px">If you like the apps, you can send a one-time tip from any of these.</span></p>
+    <div class="btns" id="sup_btns"></div>
+  </section>
+
   <footer>© 村上ナヲキ / Nawoki Murakami</footer>
 </main>
+<script>
+/* 応援のリンク：url を入れたものだけ出る（全部空なら、この欄ごと出ない） */
+var SUPPORT = [
+  {name: 'OFUSE', url: ''},
+  {name: 'GitHub Sponsors', url: ''},
+  {name: 'Ko-fi', url: ''},
+  {name: 'Kampa!（Amazonギフト券）', url: ''},
+  {name: 'Amazon 欲しいものリスト', url: ''}
+];
+(function(){
+  var list = SUPPORT.filter(function(x){ return /^https:\/\//.test(x.url); });
+  if (!list.length) return;
+  var box = document.getElementById('sup_btns');
+  list.forEach(function(x){ var a = document.createElement('a'); a.href = x.url; a.textContent = x.name; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a); });
+  document.getElementById('sup').hidden = false;
+})();
+</script>
 </body></html>
